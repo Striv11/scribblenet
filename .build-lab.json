@@ -1,0 +1,1 @@
+{"name": "scribblenet", "description": "A from-scratch Rust→WASM neural network that trains live in your browser on digits you draw.", "language": "Rust", "arc_days": 7, "pages": true}
