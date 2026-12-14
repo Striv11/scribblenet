@@ -32,7 +32,7 @@ cargo test --release # core engine tests
 Open `web/index.html` for the current landing page. Later days add `wasm32-unknown-unknown` builds and the web app.
 
 ## Demo
-**Planned.** Draw digits, label them, hit *train*, and watch the loss curve and per-layer activations update live; the network starts knowing nothing and ends recognising your handwriting. Today's runnable proof: `cargo test --test training` (an MLP learns XOR, and all gradients match finite differences).
+**Planned.** Draw digits, label them, hit *train*, and watch the loss curve and per-layer activations update live; the network starts knowing nothing and ends recognising your handwriting. Runnable proof today: `cargo test --test training` (an MLP learns XOR) and `cargo test --test conv` (CNN gradients match finite differences; Adam trains a CNN; weights round-trip byte-exact).
 
 ## Design decisions & trade-offs
 - `f64` tensors in the core: simpler gradient checks; WASM speed is ample for 28×28 digits. May switch to `f32` if the benchmark demands it.
@@ -41,7 +41,8 @@ Open `web/index.html` for the current landing page. Later days add `wasm32-unkno
 
 ## Roadmap
 - [x] Tensor, Dense, ReLU, softmax-CE, SGD, gradient checks (day 1)
-- [ ] Conv2d, max-pool, Adam, small CNN on a bundled digit set
+- [x] Conv2d (im2col), max-pool, Adam, byte-exact model save/load (day 2)
+- [ ] Small CNN on a bundled digit set
 - [ ] WASM bindings and drawing UI
 - [ ] Live activation visualisation, learn-from-your-drawings
 - [ ] Playwright e2e, performance budgets, polish
