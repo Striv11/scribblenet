@@ -1,0 +1,13 @@
+[package]
+name = "scribblenet"
+version = "0.1.0"
+edition = "2021"
+description = "A neural-network engine written from scratch in Rust, compiled to WebAssembly, that learns the digits you draw."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
