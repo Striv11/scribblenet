@@ -25,7 +25,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       # Day 1: the site is a static landing page. From day 4 this step also
       # builds the WASM module into web/ (see PLAN.md).
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
