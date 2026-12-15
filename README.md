@@ -20,6 +20,7 @@ Build the whole stack with no ML dependencies: tensors, layers, hand-derived bac
    • drawing pad                  Tensor ─ Layer trait ─ Dense/ReLU/Conv2d/Pool
    • training controls            softmax-cross-entropy ─ SGD(momentum)
    • activation + loss plots      Sequential model, seeded RNG
+   digits (procedural, seeded) ─ train (epoch, accuracy)
 ```
 Key invariants: every layer's backward pass equals the numerical gradient (tests); training is deterministic for a given seed; all state stays in the page.
 
@@ -32,7 +33,7 @@ cargo test --release # core engine tests
 Open `web/index.html` for the current landing page. Later days add `wasm32-unknown-unknown` builds and the web app.
 
 ## Demo
-**Planned.** Draw digits, label them, hit *train*, and watch the loss curve and per-layer activations update live; the network starts knowing nothing and ends recognising your handwriting. Runnable proof today: `cargo test --test training` (an MLP learns XOR) and `cargo test --test conv` (CNN gradients match finite differences; Adam trains a CNN; weights round-trip byte-exact).
+**Planned.** Draw digits, label them, hit *train*, and watch the loss curve and per-layer activations update live; the network starts knowing nothing and ends recognising your handwriting. Runnable proof today: `cargo test --test training` (an MLP learns XOR) and `cargo test --release --test digits` (CNN trains to >99% on held-out generated digits in ~4 s), and `cargo test --test conv` (CNN gradients match finite differences; Adam trains a CNN; weights round-trip byte-exact).
 
 ## Design decisions & trade-offs
 - `f64` tensors in the core: simpler gradient checks; WASM speed is ample for 28×28 digits. May switch to `f32` if the benchmark demands it.
@@ -42,7 +43,7 @@ Open `web/index.html` for the current landing page. Later days add `wasm32-unkno
 ## Roadmap
 - [x] Tensor, Dense, ReLU, softmax-CE, SGD, gradient checks (day 1)
 - [x] Conv2d (im2col), max-pool, Adam, byte-exact model save/load (day 2)
-- [ ] Small CNN on a bundled digit set
+- [x] Small CNN on a procedurally generated digit set (day 3)
 - [ ] WASM bindings and drawing UI
 - [ ] Live activation visualisation, learn-from-your-drawings
 - [ ] Playwright e2e, performance budgets, polish

@@ -11,3 +11,7 @@ crate-type = ["cdylib", "rlib"]
 [profile.release]
 opt-level = 3
 lto = true
+
+# Training tests run a real CNN; optimise them so `cargo test` stays fast.
+[profile.test]
+opt-level = 3
